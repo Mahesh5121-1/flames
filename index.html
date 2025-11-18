@@ -1,0 +1,78 @@
+<html>
+    <head>
+        <title>Flames</title>
+    </head>
+    <body>
+        <div class="headerClass" id="headerID">
+            <h2>FLAMES</h2>
+            <p>Do you have Crush on some?</p>
+            <p>Confused about your feelings?</p>
+            <p>Dont Worry <b>FLAMES</b> is here.💖</p>
+            <marquee>Love💘</marquee>
+        </div>
+        <div class="contentClass" id="contentID">
+            <input type="text" id="bname" placeholder="Enter your name">
+            <button>➕</button>
+            <br>
+            <br>
+            <input type="text" id="gname" placeholder="Enter your crush name">
+            <button>➕</button>
+            <br>
+            <button id="btn1">💘</button>
+        </div>
+        <div id="result" class="main"></div>
+        
+    </body>
+    <script src="jquery-3.7.1.js"></script>
+    <script>
+       $(document).ready(function(){
+            $("#btn1").click(function(){
+                var boyName=document.getElementById("bname").value.trim().toLowerCase();
+                var girlName=document.getElementById("gname").value.trim().toLowerCase();
+                
+                boyArr=boyName.split('');
+                girlArr=girlName.split('');
+                for(let c of boyArr.slice()){
+                    let cc=c;
+                    if(girlArr.includes(cc)){
+                        boyArr.splice(boyArr.indexOf(cc), 1);
+                        girlArr.splice(girlArr.indexOf(cc), 1);
+                    }
+                }
+                var count=boyArr.length+girlArr.length;
+                console.log(count);
+                let flames = ['F', 'L', 'A', 'M', 'E', 'S'];
+                let index=0;
+                while(flames.length>1){
+                    index = (index + count - 1) % flames.length;
+			        flames.splice(index, 1);  
+
+
+                }
+                console.log(flames[0]);
+                
+                switch( flames[0]){
+                    case 'M':
+                        result="You guys are getting married🥰";
+                        break;
+                    case 'F':
+                        result="You guys are friends🫂";
+                        break;
+                    case 'L':
+                        result="OMG TRUE LOVE💖";
+                        break;
+                    case 'A':
+                        result="Just Affection😙";
+                        break;
+                    case 'E':
+                        result="You guys are Enemies.🤬";
+                        break;
+                    case 'S':
+                        result="Sorry bro she is your sister.🧑‍🤝";
+                        break;
+                }
+                $(".main").html("<b>FLAMES RESULT</b>: "+result);
+            });
+       });
+    </script>
+</html>
